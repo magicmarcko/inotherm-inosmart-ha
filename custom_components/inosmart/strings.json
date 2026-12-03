@@ -3,68 +3,68 @@
     "step": {
       "confirm": {
         "title": "Inotherm Inosmart BLE",
-        "description": "Gefundene Tür {address}. Für die sofortige Kopplung an der Steuereinheit Taste 1 drücken und mit Admin-Finger bestätigen (beide LEDs leuchten weiß).",
+        "description": "Found door {address}. For immediate pairing press button 1 on the control unit and confirm with the admin finger (both LEDs light up white).",
         "data": {
-          "door_name": "Name der Tür",
-          "imei": "Client-IMEI (15 Ziffern)",
-          "admin_password": "Admin-Passwort (optional, nur für Taste-3-Funktionen)",
-          "pair_on_setup": "Sofort über BLE koppeln (Taste 1 + Admin-Finger aktiv)"
+          "door_name": "Door name",
+          "imei": "Client IMEI (15 digits)",
+          "admin_password": "Admin password (optional, only for button 3 functions)",
+          "pair_on_setup": "Pair via BLE now (button 1 + admin finger active)"
         }
       },
       "user": {
-        "title": "Inotherm Inosmart einrichten",
-        "description": "Wähle deine Inosmart BT 640 Tür aus oder gib die BLE-MAC-Adresse ein. Client-IMEI: {imei}",
+        "title": "Set up Inotherm Inosmart",
+        "description": "Select your Inosmart BT 640 door or enter the BLE MAC address. Client IMEI: {imei}",
         "data": {
-          "address": "Bluetooth-Adresse",
-          "door_name": "Name der Tür",
-          "imei": "Client-IMEI (15 Ziffern)",
-          "admin_password": "Admin-Passwort (optional)",
-          "pair_on_setup": "Sofort über BLE koppeln (Taste 1 + Admin-Finger aktiv)"
+          "address": "Bluetooth address",
+          "door_name": "Door name",
+          "imei": "Client IMEI (15 digits)",
+          "admin_password": "Admin password (optional)",
+          "pair_on_setup": "Pair via BLE now (button 1 + admin finger active)"
         }
       }
     },
     "error": {
-      "cannot_connect": "Bluetooth-Verbindung zur Tür fehlgeschlagen.",
-      "not_in_pairing_mode": "Tür ist nicht im Kopplungsmodus (Taste 1 + Admin-Finger drücken, LEDs müssen weiß leuchten).",
-      "invalid_imei": "Die IMEI muss aus genau 15 Ziffern bestehen (keine führende Null).",
-      "unknown": "Unerwarteter Fehler bei der Einrichtung."
+      "cannot_connect": "Bluetooth connection to the door failed.",
+      "not_in_pairing_mode": "Door is not in pairing mode (press button 1 + admin finger, LEDs must light up white).",
+      "invalid_imei": "The IMEI must consist of exactly 15 digits (no leading zero).",
+      "unknown": "Unexpected error during setup."
     },
     "abort": {
-      "already_configured": "Diese Tür ist bereits eingerichtet."
+      "already_configured": "This door is already configured."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Inosmart Optionen",
-        "description": "Aktuelle Client-IMEI: {imei}",
+        "title": "Inosmart options",
+        "description": "Current client IMEI: {imei}",
         "data": {
-          "door_name": "Name der Tür",
-          "admin_password": "Admin-Passwort (optional)"
+          "door_name": "Door name",
+          "admin_password": "Admin password (optional)"
         }
       }
     }
   },
   "entity": {
     "button": {
-      "open_door": { "name": "Tür öffnen" },
-      "ready_to_open": { "name": "Tag-Entriegelung (Ready2Open)" },
-      "relay2_open": { "name": "Relais 2 schalten" },
-      "gw_relay1_open": { "name": "Gateway Relais 1" },
-      "gw_relay2_open": { "name": "Gateway Relais 2" },
-      "pair_phone": { "name": "Telefon koppeln (Taste 1)" },
-      "refresh_info": { "name": "Status & Info abrufen" }
+      "open_door": { "name": "Open door" },
+      "ready_to_open": { "name": "Tag unlock (Ready2Open)" },
+      "relay2_open": { "name": "Switch relay 2" },
+      "gw_relay1_open": { "name": "Gateway relay 1" },
+      "gw_relay2_open": { "name": "Gateway relay 2" },
+      "pair_phone": { "name": "Pair phone (button 1)" },
+      "refresh_info": { "name": "Fetch status & info" }
     },
     "number": {
-      "integrated_led": { "name": "Griff-/Tür-LED (HLED)" },
-      "external_led": { "name": "Zusatz-LED (SLED)" }
+      "integrated_led": { "name": "Handle/door LED (HLED)" },
+      "external_led": { "name": "Additional LED (SLED)" }
     },
     "sensor": {
-      "firmware_version": { "name": "Firmware-Version" },
-      "main_lock_counter": { "name": "Öffnungszähler Hauptschloss" },
-      "temperature": { "name": "Temperatur Steuerung" },
-      "client_imei": { "name": "Client-IMEI" },
-      "last_status": { "name": "Letzter Status" }
+      "firmware_version": { "name": "Firmware version" },
+      "main_lock_counter": { "name": "Main lock open counter" },
+      "temperature": { "name": "Controller temperature" },
+      "client_imei": { "name": "Client IMEI" },
+      "last_status": { "name": "Last status" }
     }
   }
 }

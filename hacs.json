@@ -1,5 +1,6 @@
 {
   "name": "Inotherm Inosmart BLE",
   "render_readme": true,
-  "country": ["DE", "AT", "CH", "SI"]
+  "country": ["DE", "AT", "CH", "SI"],
+  "homeassistant": "2024.6.0"
 }

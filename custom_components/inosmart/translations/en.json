@@ -1,0 +1,70 @@
+{
+  "config": {
+    "step": {
+      "confirm": {
+        "title": "Inotherm Inosmart BLE",
+        "description": "Found door {address}. For immediate pairing press button 1 on the control unit and confirm with the admin finger (both LEDs light up white).",
+        "data": {
+          "door_name": "Door name",
+          "imei": "Client IMEI (15 digits)",
+          "admin_password": "Admin password (optional, only for button 3 functions)",
+          "pair_on_setup": "Pair via BLE now (button 1 + admin finger active)"
+        }
+      },
+      "user": {
+        "title": "Set up Inotherm Inosmart",
+        "description": "Select your Inosmart BT 640 door or enter the BLE MAC address. Client IMEI: {imei}",
+        "data": {
+          "address": "Bluetooth address",
+          "door_name": "Door name",
+          "imei": "Client IMEI (15 digits)",
+          "admin_password": "Admin password (optional)",
+          "pair_on_setup": "Pair via BLE now (button 1 + admin finger active)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Bluetooth connection to the door failed.",
+      "not_in_pairing_mode": "Door is not in pairing mode (press button 1 + admin finger, LEDs must light up white).",
+      "invalid_imei": "The IMEI must consist of exactly 15 digits (no leading zero).",
+      "unknown": "Unexpected error during setup."
+    },
+    "abort": {
+      "already_configured": "This door is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Inosmart options",
+        "description": "Current client IMEI: {imei}",
+        "data": {
+          "door_name": "Door name",
+          "admin_password": "Admin password (optional)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "open_door": { "name": "Open door" },
+      "ready_to_open": { "name": "Tag unlock (Ready2Open)" },
+      "relay2_open": { "name": "Switch relay 2" },
+      "gw_relay1_open": { "name": "Gateway relay 1" },
+      "gw_relay2_open": { "name": "Gateway relay 2" },
+      "pair_phone": { "name": "Pair phone (button 1)" },
+      "refresh_info": { "name": "Fetch status & info" }
+    },
+    "number": {
+      "integrated_led": { "name": "Handle/door LED (HLED)" },
+      "external_led": { "name": "Additional LED (SLED)" }
+    },
+    "sensor": {
+      "firmware_version": { "name": "Firmware version" },
+      "main_lock_counter": { "name": "Main lock open counter" },
+      "temperature": { "name": "Controller temperature" },
+      "client_imei": { "name": "Client IMEI" },
+      "last_status": { "name": "Last status" }
+    }
+  }
+}
