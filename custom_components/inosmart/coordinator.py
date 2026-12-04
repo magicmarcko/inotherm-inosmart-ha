@@ -158,10 +158,16 @@ class InosmartDoorManager:
         async def _op(client: InosmartBleClient) -> InosmartSnapshot:
             dev_info = await client.get_device_info()
             self.snapshot.device_info = dev_info
-            if include_admin and self.admin_password:
-                if dev_info.requires_admin_session_on_ble:
-                    await client.admin_login(self.admin_password)
-                self.snapshot.system_info = await client.get_system_info()
+            needs_admin = dev_info.requires_admin_session_on_ble
+            if include_admin and (self.admin_password or not needs_admin):
+                try:
+                    if needs_admin:
+                        await client.admin_login(self.admin_password)
+                    self.snapshot.system_info = await client.get_system_info()
+                except Exception as err:
+                    if self.admin_password:
+                        raise
+                    _LOGGER.debug("System info read without admin failed: %s", err)
                 try:
                     self.snapshot.sys_clock = await client.get_sys_clock()
                 except Exception as err:
