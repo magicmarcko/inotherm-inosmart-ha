@@ -21,6 +21,8 @@ Inotherm Inosmart Tür (BLE)  <──>  ESP32 Bluetooth Proxy (WLAN)  <──>  
 - **Standalone CLI (Linux/BlueZ):** [`inosmart_ble.py`](inosmart_ble.py)
 - **Protokoll-Dokumentation:** [`PROTOCOL.md`](PROTOCOL.md)
 
+> **Sicherheit:** Die Client-IMEI ist ein Geheimnis (wie ein Passwort): Wer sie kennt und in Bluetooth-Reichweite ist, kann die Tür öffnen. Nicht in Screenshots oder Issues posten. Bei Verdacht Kopplung an der Tür löschen und mit neuer IMEI neu koppeln.
+
 ### Warum der mitgelieferte ESPHome-Proxy-Patch nötig ist
 Die Inosmart-Tür sendet unmittelbar nach dem BLE-Verbindungsaufbau ein unaufgefordertes SMP Security Request (`ESP_GAP_BLE_SEC_REQ_EVT`).
 - **Linux BlueZ (`bleak`)** ignoriert dies bei unverschlüsselten GATT-Services einfach und kommuniziert direkt über Nordic UART (`6e400001-...`).
@@ -87,7 +89,7 @@ Den Ordner [`custom_components/inosmart`](custom_components/inosmart) in dein Ho
 | `button` | Tür öffnen, Tag-Entriegelung (Ready2Open), Relais 2, GW Relais 1/2 | Direktauslösung |
 | `button` | Telefon koppeln (Taste 1) / Status & Info abrufen | Diagnose & Kopplung |
 | `number` | Griff-/Tür-LED (`HLED`, 0–60 %), Zusatz-LED (`SLED`, 0–75 %) | Benötigt Admin-Passwort + Taste 3 (blaues Licht) |
-| `sensor` | Firmware-Version, Öffnungszähler, Temperatur Steuerung, Client-IMEI, Letzter Status | Diagnose-Sensoren |
+| `sensor` | Firmware-Version, Öffnungszähler, Temperatur Steuerung, Letzter Status | Diagnose-Sensoren |
 
 Services unter `inosmart.*`: `inosmart.unlock`, `inosmart.pair_device`, `inosmart.set_led`, `inosmart.set_free_entrance`, `inosmart.sync_clock`.
 

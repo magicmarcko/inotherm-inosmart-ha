@@ -41,6 +41,11 @@ def _is_inosmart_adv(service_info: BluetoothServiceInfoBleak) -> bool:
     return (service_info.name or "").upper().startswith(("INO", "IN0"))
 
 
+def _mask(value: str) -> str:
+    """Mask a secret, keeping only the last 4 characters."""
+    return "*" * max(len(value) - 4, 0) + value[-4:]
+
+
 class InosmartConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Inotherm Inosmart BLE."""
 
@@ -256,5 +261,7 @@ class InosmartOptionsFlowHandler(config_entries.OptionsFlow):
         return self.async_show_form(
             step_id="init",
             data_schema=schema,
-            description_placeholders={"imei": self._entry.data.get(CONF_IMEI, "")},
+            description_placeholders={
+                "imei": _mask(self._entry.data.get(CONF_IMEI, ""))
+            },
         )

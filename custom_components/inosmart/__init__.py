@@ -7,6 +7,7 @@ import voluptuous as vol
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_ADDRESS, Platform
+from homeassistant.helpers import entity_registry as er
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import config_validation as cv
@@ -52,6 +53,13 @@ def _get_manager(hass: HomeAssistant, entry_id: Optional[str]) -> InosmartDoorMa
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Inosmart from a config entry."""
+    # The client IMEI is a secret; remove the legacy sensor that exposed it.
+    registry = er.async_get(hass)
+    stale = registry.async_get_entity_id(
+        "sensor", DOMAIN, f"{entry.data[CONF_ADDRESS]}_client_imei"
+    )
+    if stale:
+        registry.async_remove(stale)
     manager = InosmartDoorManager(
         hass=hass,
         address=entry.data[CONF_ADDRESS],

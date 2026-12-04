@@ -47,24 +47,49 @@
   },
   "entity": {
     "button": {
-      "open_door": { "name": "Tür öffnen" },
-      "ready_to_open": { "name": "Tag-Entriegelung (Ready2Open)" },
-      "relay2_open": { "name": "Relais 2 schalten" },
-      "gw_relay1_open": { "name": "Gateway Relais 1" },
-      "gw_relay2_open": { "name": "Gateway Relais 2" },
-      "pair_phone": { "name": "Telefon koppeln (Taste 1)" },
-      "refresh_info": { "name": "Status & Info abrufen" }
+      "open_door": {
+        "name": "Tür öffnen"
+      },
+      "ready_to_open": {
+        "name": "Tag-Entriegelung (Ready2Open)"
+      },
+      "relay2_open": {
+        "name": "Relais 2 schalten"
+      },
+      "gw_relay1_open": {
+        "name": "Gateway Relais 1"
+      },
+      "gw_relay2_open": {
+        "name": "Gateway Relais 2"
+      },
+      "pair_phone": {
+        "name": "Telefon koppeln (Taste 1)"
+      },
+      "refresh_info": {
+        "name": "Status & Info abrufen"
+      }
     },
     "number": {
-      "integrated_led": { "name": "Griff-/Tür-LED (HLED)" },
-      "external_led": { "name": "Zusatz-LED (SLED)" }
+      "integrated_led": {
+        "name": "Griff-/Tür-LED (HLED)"
+      },
+      "external_led": {
+        "name": "Zusatz-LED (SLED)"
+      }
     },
     "sensor": {
-      "firmware_version": { "name": "Firmware-Version" },
-      "main_lock_counter": { "name": "Öffnungszähler Hauptschloss" },
-      "temperature": { "name": "Temperatur Steuerung" },
-      "client_imei": { "name": "Client-IMEI" },
-      "last_status": { "name": "Letzter Status" }
+      "firmware_version": {
+        "name": "Firmware-Version"
+      },
+      "main_lock_counter": {
+        "name": "Öffnungszähler Hauptschloss"
+      },
+      "temperature": {
+        "name": "Temperatur Steuerung"
+      },
+      "last_status": {
+        "name": "Letzter Status"
+      }
     }
   }
 }

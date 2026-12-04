@@ -52,13 +52,6 @@ SENSORS: tuple[InosmartSensorDescription, ...] = (
         value_fn=lambda _m, s: s.sys_clock.temperature_c if s.sys_clock else None,
     ),
     InosmartSensorDescription(
-        key="client_imei",
-        translation_key="client_imei",
-        icon="mdi:identifier",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda m, _s: m.imei,
-    ),
-    InosmartSensorDescription(
         key="last_status",
         translation_key="last_status",
         icon="mdi:information-outline",
