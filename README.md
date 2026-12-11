@@ -21,7 +21,9 @@ Inotherm Inosmart Tür (BLE)  <──>  ESP32 Bluetooth Proxy (WLAN)  <──>  
 - **Standalone CLI (Linux/BlueZ):** [`inosmart_ble.py`](inosmart_ble.py)
 - **Protokoll-Dokumentation:** [`PROTOCOL.md`](PROTOCOL.md)
 
-> **Sicherheit:** Die Client-IMEI ist ein Geheimnis (wie ein Passwort): Wer sie kennt und in Bluetooth-Reichweite ist, kann die Tür öffnen. Nicht in Screenshots oder Issues posten. Bei Verdacht Kopplung an der Tür löschen und mit neuer IMEI neu koppeln.
+> **Sicherheit:**
+> - Die Client-IMEI ist ein Geheimnis (wie ein Passwort): Wer sie kennt und in Bluetooth-Reichweite ist, kann die Tür öffnen. Nicht in Screenshots oder Issues posten. Bei Verdacht Kopplung an der Tür löschen und mit neuer IMEI neu koppeln.
+> - **ESP32-Proxy absichern:** Da der ESP32 die Brücke zur Haustür ist, empfiehlt es sich, für ESPHome die **API-Verschlüsselung** (`api.encryption.key`) und ein **OTA-Passwort** (`ota.password`) zu aktivieren sowie ESPHome regelmäßig aktuell zu halten.
 
 ### Warum der mitgelieferte ESPHome-Proxy-Patch nötig ist
 Die Inosmart-Tür sendet unmittelbar nach dem BLE-Verbindungsaufbau ein unaufgefordertes SMP Security Request (`ESP_GAP_BLE_SEC_REQ_EVT`).
@@ -48,12 +50,13 @@ Das lokale Override [`esphome/custom_components/bluetooth_connection/`](esphome/
    cp esphome/secrets.yaml.example esphome/secrets.yaml
    ```
    und dort dein **2,4-GHz-WLAN** (`wifi_ssid` und `wifi_password`) eintragen.
+   > **Sicherheit (empfohlen):** Trage zusätzlich `api_encryption_key` (erzeugbar per `openssl rand -base64 32` oder `python3 -c "import os, base64; print(base64.b64encode(os.urandom(32)).decode())"`) und `ota_password` in `esphome/secrets.yaml` ein und entferne in [`esphome/inosmart-bluetooth-proxy.yaml`](esphome/inosmart-bluetooth-proxy.yaml) die `#`-Kommentare unter `api:` (`encryption:` / `key:`) und `ota:` (`password:`). So kann niemand im WLAN den Proxy übernehmen oder fremde Firmware aufspielen. Optional lässt sich auch ein `ap_password` für den Fallback-Hotspot setzen.
 2. ESP32 per USB anschließen und mit ESPHome kompilieren & flashen (danach sind Updates auch kabellos per OTA möglich):
    ```bash
    esphome run esphome/inosmart-bluetooth-proxy.yaml
    ```
 3. ESP32 in Türnähe an ein USB-Netzteil stecken.
-4. In Home Assistant unter **Einstellungen → Geräte & Dienste** den automatisch entdeckten **Haustür Bluetooth Proxy** hinzufügen (*Konfigurieren → Absenden*).
+4. In Home Assistant unter **Einstellungen → Geräte & Dienste** den automatisch entdeckten **Haustür Bluetooth Proxy** hinzufügen (*Konfigurieren → Absenden*). Falls du API-Verschlüsselung aktiviert hast, fragt Home Assistant dabei nach dem `api_encryption_key`.
    > **Tipp:** In den Optionen des ESPHome-Eintrags den Bluetooth-Scanmodus auf **`active`** stellen (empfohlen, damit der Gerätename `iN00...` und die Advertising-UUID zuverlässig empfangen werden).
 
 ---

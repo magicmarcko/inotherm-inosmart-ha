@@ -34,20 +34,23 @@ esp32:
 logger:
 
 api:
-  # Optional für verschlüsselte HA-Verbindung:
+  # Empfohlen (Brücke zur Haustür – verschlüsselt den Datenverkehr zu Home Assistant).
+  # Schlüssel erzeugen: openssl rand -base64 32
   # encryption:
   #   key: !secret api_encryption_key
 
 ota:
   - platform: esphome
-  # Optional:
-  #   password: !secret ota_password
+    # Empfohlen (verhindert unbefugtes Flashen des ESP32 über das WLAN):
+    # password: !secret ota_password
 
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
   ap:
     ssid: "${friendly_name} Fallback"
+    # Optional (mind. 8 Zeichen, schützt den Notfall-Hotspot bei WLAN-Ausfall):
+    # password: !secret ap_password
 
 esp32_ble:
   io_capability: none

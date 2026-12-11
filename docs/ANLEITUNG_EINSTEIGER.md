@@ -48,7 +48,12 @@ Jetzt bringen wir dem kleinen ESP32 bei, wie er sich mit deinem WLAN verbindet u
      wifi_ssid: "DeinWLANName"
      wifi_password: "DeinWLANPasswort"
      ```
-   - Speichern! *(Keine Sorge: Diese Datei bleibt privat auf deinem PC und wird nicht hochgeladen.)*
+   - **Sicherheitstipp (empfohlen):** Weil der kleine ESP32 die Funk-Brücke zu deiner Haustür ist, sollte im WLAN nicht jeder einfach auf ihn zugreifen oder ihn neu programmieren können. Trage dafür in `esphome/secrets.yaml` am besten auch noch ein selbst gewähltes `ota_password` (Update-Passwort) und einen zufälligen `api_encryption_key` (Verschlüsselungsschlüssel für Home Assistant) ein. Einen passenden Schlüssel kannst du im Terminal mit folgendem Befehl erzeugen:
+     ```bash
+     openssl rand -base64 32
+     ```
+     Entferne danach in der Datei `esphome/inosmart-bluetooth-proxy.yaml` die `#`-Zeichen vor `encryption:`, `key: !secret api_encryption_key` und `password: !secret ota_password`.
+   - Speichern! *(Keine Sorge: `secrets.yaml` bleibt privat auf deinem PC und wird nicht hochgeladen.)*
 
 3. **ESPHome auf dem PC installieren (falls noch nicht vorhanden):**
    Öffne ein Terminal (Eingabeaufforderung) im heruntergeladenen Projektordner und installiere ESPHome:
@@ -74,7 +79,7 @@ Jetzt bringen wir dem kleinen ESP32 bei, wie er sich mit deinem WLAN verbindet u
 
 1. Öffne **Home Assistant** im Browser oder in der App.
 2. Gehe links unten auf **Einstellungen → Geräte & Dienste**.
-3. Home Assistant sollte den neuen **„Haustür Bluetooth Proxy“** schon automatisch gefunden haben. Klicke auf **Konfigurieren → Absenden**.
+3. Home Assistant sollte den neuen **„Haustür Bluetooth Proxy“** schon automatisch gefunden haben. Klicke auf **Konfigurieren → Absenden** *(falls du oben einen `api_encryption_key` eingerichtet hast, fragt Home Assistant dich hier danach)*.
 4. **Wichtiger Tipp:** Klicke beim neuen ESPHome-Gerät auf **Konfigurieren** (Zahnrad / Optionen) und stelle sicher, dass beim Bluetooth-Scanmodus **`active`** ausgewählt ist. Nur dann hört der ESP32 den Namen der Tür (`iN00...`) zuverlässig.
 
 ---
